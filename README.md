@@ -248,6 +248,7 @@ see.
 | CRC errors in the log | No resistor on the data line (the built-in pull-up alone is too weak for your setup), `inverted: true` removed, or cable too long |
 | Board resets or will not boot on meter power | The port cannot supply the Wi-Fi current peaks. See "Power" in [docs/hardware.md](docs/hardware.md) |
 | `1.8.0` does not match the meter display | Known truncation. Use `Import Total (sum of tariffs)` |
+| Unexpected restarts (Uptime starts again from zero) | Check the `Reset Reason` diagnostic sensor: a brown-out points to power from the meter, a panic or watchdog reset to a firmware problem. Please report it with a [Board report](https://github.com/rossjmccarthy/ESB-Ireland-Networks-P1-Device/issues/new/choose) |
 
 ## Contributing
 

@@ -227,6 +227,16 @@ text_sensor:
     #         format: "%s"
     #         args: ["x.c_str()"]
 
+  # Why the device last restarted (power-on, brown-out, crash, software
+  # restart and so on). Useful when looking into unexpected restarts.
+  - platform: debug
+    reset_reason:
+      name: "Reset Reason"
+      entity_category: diagnostic
+
+# Needed for the Reset Reason sensor above.
+debug:
+
 button:
   - platform: restart
     name: "Restart"
