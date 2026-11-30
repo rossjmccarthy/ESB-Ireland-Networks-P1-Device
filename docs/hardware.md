@@ -128,7 +128,7 @@ P1 data line on a fixed pin:
 
 | Chip | Built for | P1 data pin | Status |
 | --- | --- | --- | --- |
-| ESP32-C6 | ESP32-C6-DevKitC-1 (ESP32-C6-WROOM-1) | **GPIO6** | Running on this project's meter since 14 November 2026 |
+| ESP32-C6 | ESP32-C6-DevKitC-1 (ESP32-C6-WROOM-1) | **GPIO6** | In daily use on this project's meter since 14 November 2026, powered from the meter, no resistor |
 | ESP32 (classic) | ESP32-DevKitC, NodeMCU-32S (ESP32-WROOM-32) | **GPIO16** | Compiles. Not yet tried on a board |
 | ESP32-S3 | ESP32-S3-DevKitC-1 | **GPIO18** | Compiles. Not yet tried on a board |
 | ESP32-C3 | ESP32-C3-DevKitM-1, C3 Super Mini | **GPIO6** | Compiles. Not yet tried on a board |

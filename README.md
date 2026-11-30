@@ -9,11 +9,14 @@ configuration for it, a web page that flashes a ready-made build from your
 browser, wiring notes, and what is known so far about the Irish telegram
 format.
 
-> **Status: early.** Running since 14 November 2026 on one ESB Networks meter
-> (a single-phase Sagemcom Siconia) with an ESP32-C6-DevKitC-1, fitted in the
-> printed case. The other boards, other meter models and three-phase meters are
-> untested. What is known about the telegram is in
-> [docs/telegram.md](docs/telegram.md).
+> **Status: stable on one installation.** In daily use since 14 November 2026
+> on a single-phase Sagemcom Siconia with an ESP32-C6-DevKitC-1, powered from
+> the meter, with no resistor on the data line, in the printed case. Over the
+> first 16 days no readings were lost: the longest gap was 89 seconds, and
+> because the meter's registers are cumulative a gap never loses energy. The
+> other boards, other meter models and three-phase meters are still untested;
+> reports are welcome (see Contributing). What is known about the telegram is
+> in [docs/telegram.md](docs/telegram.md).
 
 This is an independent community project. It is not affiliated with, endorsed
 by or supported by ESB Networks.
@@ -232,8 +235,10 @@ To see cost per rate, add each register as a separate grid consumption source
 in the Energy dashboard, each with its own price, instead of the import total.
 
 If you also run a CT-clamp monitor such as an Emporia Vue, expect it to read
-slightly low against the meter: on this project's installation the Vue tracked
-the P1 import within 0.5%, minus a steady 21 W of load its clamps don't see.
+slightly low against the meter. On this project's installation, over 16 days,
+the Vue read between 1.0% and 2.5% below the P1 import every day: its scale
+was within 1% of the meter, plus a steady 20 to 23 W of load its clamps don't
+see.
 
 ## Troubleshooting
 

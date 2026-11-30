@@ -12,7 +12,8 @@ Gateways sells P1 readers, so treat it as a vendor source.
 
 On 14 November 2026 this project confirmed it on its own meter, a
 single-phase Sagemcom Siconia: the header, the serial settings, every register
-in the table below, and the truncated totals. The front label of that meter
+in the table below, and the truncated totals. It has read that meter
+continuously since then. The front label of that meter
 reads Sagemcom Siconia, 230 V, 0.25–5 (100) A, IP54, with P1 and wM-Bus; it
 gives the meter family rather than a model code, so it may be the same meter
 as the XS211 in the vendor report. If you capture a telegram from your own
