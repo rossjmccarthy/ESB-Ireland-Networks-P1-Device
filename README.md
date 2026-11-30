@@ -221,9 +221,8 @@ The meter's own import total (`1.8.0`) is truncated, which is why the
 configuration provides a rebuilt one. Details are in
 [docs/telegram.md](docs/telegram.md).
 
-On a smart (time-of-use) plan, the three tariff registers already split your
-import for you, so you don't need utility-meter helpers to track it. On this
-project's meter:
+The meter's three tariff registers split your import into the standard
+smart-meter time bands. On this project's meter:
 
 | Sensor | Rate | Counts during (Irish time) |
 | --- | --- | --- |
@@ -231,8 +230,19 @@ project's meter:
 | `Import Tariff 2 (1.8.2)` | Day | 08:00 to 17:00 and 19:00 to 23:00 |
 | `Import Tariff 3 (1.8.3)` | Peak | 17:00 to 19:00 |
 
-To see cost per rate, add each register as a separate grid consumption source
-in the Energy dashboard, each with its own price, instead of the import total.
+**Check your supplier's bands before costing from the registers.** If your
+plan uses exactly these three bands, you can add each register as a separate
+grid consumption source in the Energy dashboard, each with its own price.
+Many plans don't: some have an extra band, such as a cheaper EV rate from 02:00
+to 06:00 inside the meter's night band, and the registers can't see it. In
+that case keep the import total as the grid source, and split it into your
+supplier's bands with Home Assistant's utility meter helper (tariffs switched
+by time), or price it with a template sensor that follows your supplier's
+rates by time of day.
+
+For the Energy dashboard's live power reading, use `Import Power (1.7.0)`
+together with `Export Power (2.7.0)`. Home Assistant combines the pair into one
+grid power figure, so it still reads correctly while you're exporting.
 
 If you also run a CT-clamp monitor such as an Emporia Vue, expect it to read
 slightly low against the meter. On this project's installation, over 16 days,
